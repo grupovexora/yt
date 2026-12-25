@@ -36,7 +36,25 @@ def search(q):
     return rows
 import hmac, shutil
 port=int(os.getenv('PORT','8765'))
-secret=os.getenv('PLAY_KEY','')
+import secrets, time
+from http.cookies import SimpleCookie, CookieError
+secret=os.getenv('PLAY_KEY') or secrets.token_urlsafe(32)
+auto=os.getenv('PLAY_AUTO')=='1'
+
+def sign(value):
+    return hmac.digest(secret.encode(),value.encode(),'sha256').hex()
+
+def ticket():
+    value=str(int(time.time())+3600)+'.'+secrets.token_hex(16)
+    return value+'.'+sign(value)
+
+def valid(raw):
+    try:
+        jar=SimpleCookie(raw)
+        expiry,nonce,sig=jar['play_session'].value.split('.')
+        return int(expiry)>time.time() and hmac.compare_digest(sig,sign(expiry+'.'+nonce))
+    except (CookieError,KeyError,ValueError,TypeError):
+        return False
 local_hosts={'localhost:8765','127.0.0.1:8765'}
 heights=[144,240,360,480,720,1080,1440,2160,4320]
 rates=[64,96,128,192,256,320]
@@ -62,9 +80,10 @@ def convert(src,target,kind,q,start=0,end=0):
     return min(h,q)//2*2 if kind=='mp4' else q
 
 class Handler(BaseHTTPRequestHandler):
-    def reply(self,obj,status=200):
+    def reply(self,obj,status=200,cookie=None):
         b=json.dumps(obj).encode()
         self.send_response(status)
+        if cookie: self.send_header('Set-Cookie',cookie)
         self.send_header('Content-Type','application/json')
         self.send_header('Cache-Control','no-store')
         self.send_header('Content-Length',str(len(b)))
@@ -82,12 +101,17 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b)
     def do_POST(self):
-        if self.headers.get('X-VXRA')!='2': return self.reply('Acceso denegado.',403)
-        local=self.headers.get('Host') in local_hosts and not os.getenv('VERCEL') and not os.getenv('PORT')
-        if secret or not local or self.headers.get('X-Forwarded-Host'):
-            if len(secret)<24: return self.reply('Define PLAY_KEY con al menos 24 caracteres en el servidor.',503)
-            if not hmac.compare_digest(self.headers.get('X-Key','').encode(),secret.encode()):
-                return self.reply('Introduce la clave del servidor en Acceso.',401)
+        if self.headers.get('X-Player')!='3': return self.reply('Acceso denegado.',403)
+        local=self.headers.get('Host') in local_hosts and not os.getenv('VERCEL') and not os.getenv('PORT') and not self.headers.get('X-Forwarded-Host')
+        if self.path=='/session':
+            if not local and not auto:
+                return self.reply('Protege el sitio y configura PLAY_AUTO=1 para activar sesiones automáticas.',503)
+            if len(secret)<24: return self.reply('Elimina PLAY_KEY o configura una clave de al menos 24 caracteres.',503)
+            cookie='play_session='+ticket()+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600'
+            if not local: cookie+='; Secure'
+            return self.reply(True,cookie=cookie)
+        if not valid(self.headers.get('Cookie','')):
+            return self.reply('Sesión vencida. Reintenta la operación.',401)
         if not lock.acquire(False): return self.reply('Otra tarea en curso. Reintenta en unos segundos.',429)
         try:
             n=int(self.headers.get('Content-Length','0'))
@@ -144,5 +168,5 @@ class Handler(BaseHTTPRequestHandler):
         finally: lock.release()
 
 if __name__=='__main__':
-    print('VeXora Play en puerto',port,flush=True)
+    print('YT Play en puerto',port,flush=True)
     ThreadingHTTPServer((os.getenv('BIND','127.0.0.1'),port),Handler).serve_forever()
