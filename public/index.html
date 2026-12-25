@@ -1,4 +1,4 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>VeXora Play</title>
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>YT Play</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c0c10;color:#faf9ff;font:15px Arial,sans-serif;color-scheme:dark}header,nav,form,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:18px 4%;justify-content:space-between;border-bottom:1px solid #24242c}b{font-size:23px;letter-spacing:-1px}i{background:#8254ff;padding:6px 11px;border-radius:11px;font:18px Arial;margin-right:7px}em{color:#b598ff;font-style:normal}form{width:50%;gap:0;flex-wrap:nowrap}input,button,label,a{font:inherit;border:0;padding:12px 18px;border-radius:12px;background:#24242d;color:white;cursor:pointer;text-decoration:none}input{cursor:text;width:100%;min-width:0;background:#16161d;border:1px solid #343440;border-radius:30px 0 0 30px}form button{border-radius:0 30px 30px 0;padding:13px 23px}button:hover,label:hover,a:hover,.active{background:#383249}.primary{background:#7950ed;font-weight:bold}.primary:hover{background:#946cff}main{max-width:1440px;margin:auto;padding:25px 4%}nav{margin-bottom:24px}nav button{background:none;color:#c6c4d2}nav button.active{color:white}section{background:radial-gradient(ellipse at 90% 120%,#6740bd,transparent 58%),linear-gradient(110deg,#211936,#191723);border-radius:24px;padding:clamp(23px,5vw,72px);position:relative;overflow:hidden;isolation:isolate}section:after{content:'▶';position:absolute;right:7%;top:50%;transform:translateY(-50%) rotate(-12deg);font-size:clamp(100px,19vw,280px);color:#ccbeff42;z-index:-1;text-shadow:20px 5px #ffffff12}h1{font-size:clamp(32px,4.5vw,68px);line-height:1.03;margin:18px 0;letter-spacing:-.045em}small,p{color:#bbb8cc;line-height:1.6}small{font-size:13px}section small{letter-spacing:2px;color:#d3c1ff}#grid{display:grid;gap:24px 18px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}article{min-width:0}article button{padding:0;background:none;text-align:left;width:100%;font-weight:bold;overflow-wrap:anywhere;line-height:1.4}img,video,.tile{width:100%;background:#191720;aspect-ratio:16/9;object-fit:cover;border-radius:15px;display:block;margin-bottom:12px}.tile{display:grid;place-items:center;font-size:42px;color:#bb9eff}video{object-fit:contain;max-height:62vh;background:black}#watch{max-width:990px;margin:auto}h2{overflow-wrap:anywhere}#status{color:#c6adff}footer{margin:36px 0;border-top:1px solid #292933;padding-top:20px}#busy{width:100%;accent-color:#996cff}[hidden]{display:none!important}@media(max-width:720px){form{width:100%;order:3}header{gap:18px}nav{gap:0;justify-content:space-between}nav button{padding:11px 8px;font-size:14px}section{padding:28px 18px}button,label,a{padding:12px;font-size:14px}}
 select{background:#262431;border:1px solid #49445e;border-radius:10px;font:inherit;color:white;padding:11px;width:100%;margin-top:6px}.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.settings label{padding:0;background:none;color:#bcb5d3;font-size:14px}#estimate{display:block;margin:14px 0}#auth{background:#191822;padding:16px;border-radius:14px;margin-bottom:20px}#auth input{border-radius:10px}video.audio{height:65px;aspect-ratio:auto}#pip{margin-left:auto}#ready{background:#2c534e}button:disabled{opacity:.5} </style>
@@ -50,9 +50,9 @@ article canvas{width:100%;height:100%;object-fit:cover}
 #watch .settings label:hover{background:transparent}
 #watch #pip{margin:0}
 #watch #ready{overflow-wrap:anywhere}
-</style><header><b><i><svg width="16" height="15" viewBox="0 0 16 16"><path fill="white" d="M2 0L16 8 2 16Z"/></svg></i>VeXora <em>Play</em></b><form><input id=q required maxlength=250 placeholder="Buscar o pegar enlace de YouTube" aria-label="Buscar"><button>Buscar</button></form><label>＋ Importar<input hidden type=file id=file multiple accept="video/*"></label></header>
-<main><nav><button class=active>Inicio</button><button>Favoritos</button><button>Historial</button><button>Acceso</button><button>Ver después</button><button>Archivos</button><button id=theme>Claro</button></nav><div hidden id=auth><p>Clave privada del servidor. Déjala vacía si ejecutas la versión local sin clave.</p><input type=password id=key placeholder="PLAY_KEY" autocomplete=off><p>Se mantiene solo mientras esta página esté abierta.</p><button id=done>Listo</button> <button id=check>Comprobar servidor</button><small id=diagnosis></small></div>
-<section id=hero><svg id=art viewBox="0 0 540 360" aria-hidden="true"></svg><small>VXRA.DE　 /　 PLAY 3.0</small><h1>Tus videos.<br><em>A tu ritmo.</em></h1><p>Importa varios videos, marca un tramo y guárdalo en MP4 o MP3.</p><div class=row><button class=primary id=explore>Explorar VeXora</button><button id=paste>Pegar enlace</button></div></section>
+</style><header><b><i><svg width="16" height="15" viewBox="0 0 16 16"><path fill="white" d="M2 0L16 8 2 16Z"/></svg></i>YT <em>Play</em></b><form><input id=q required maxlength=250 placeholder="Buscar o pegar enlace de YouTube" aria-label="Buscar"><button>Buscar</button></form><label>＋ Importar<input hidden type=file id=file multiple accept="video/*"></label></header>
+<main><nav><button class=active>Inicio</button><button>Favoritos</button><button>Historial</button><button>Servidor</button><button>Ver después</button><button>Archivos</button><button id=theme>Claro</button></nav><div hidden id=auth><p>Sesión automática. Comprueba las herramientas disponibles.</p><button id=done>Cerrar</button> <button id=check>Comprobar servidor</button><small id=diagnosis></small></div>
+<section id=hero><svg id=art viewBox="0 0 540 360" aria-hidden="true"></svg><small>YOUTUBE　 /　 REPRODUCTOR INDEPENDIENTE</small><h1>Tus videos.<br><em>A tu ritmo.</em></h1><p>Importa varios videos, marca un tramo y guárdalo en MP4 o MP3.</p><div class=row><button class=primary id=explore>Explorar YouTube</button><button id=paste>Pegar enlace</button></div></section>
 <p id=status role=status></p><progress hidden id=busy></progress>
 <div id=watch hidden>
 <div class=player>
@@ -87,6 +87,7 @@ async function run(fn){
  try{await fn()}catch(e){msg(e.message)}finally{waiting=false;el('busy').hidden=true}
 }
 async function api(url,data){
+ await session()
  let r=await fetch('/'+url,{method:'POST',headers:headers(),body:JSON.stringify(data)})
  if(!r.ok)await fail(r);return r.json()
 }
@@ -131,7 +132,7 @@ function nav(i){
  if(i===6)return;if(i===3){el('auth').hidden=!el('auth').hidden;return}
  mode=i;reset();document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',j===i))
  el('hero').hidden=i!==0
- if(!i)cards([{title:'Grupo VeXora Xbox',icon:'◈',query:'GrupoVeXoraXbox'},{title:'Desarrollo en Roblox',icon:'◇',query:'Roblox Studio español'},{title:'Guatemala',icon:'△',query:'Guatemala paisajes'}],'Para explorar')
+ if(!i)cards([{title:'Documentales de naturaleza',icon:'◈',query:'documentales de naturaleza en español'},{title:'Desarrollo en Roblox',icon:'◇',query:'Roblox Studio español'},{title:'Guatemala',icon:'△',query:'Guatemala paisajes'}],'Para explorar')
  else if(i===4)cards(get('later'),'Ver después')
  else if(i===5)cards(library,'Archivos de esta sesión')
  else cards(get(i===1?'fav':'hist'),i===1?'Favoritos':'Historial')
@@ -150,12 +151,16 @@ function search(q){if(!q.trim())return;el('q').value=q;run(async()=>{
  reset();msg('Consultando YouTube…');let list=await api('search',{q});msg('');cards(list,'Resultados');if(list.length===1)select(list[0])
 })}
 $('form').onsubmit=e=>{e.preventDefault();search(el('q').value)}
-el('explore').onclick=()=>search('GrupoVeXoraXbox')
+el('explore').onclick=()=>search('documentales de naturaleza en español')
 el('paste').onclick=async()=>{try{let t=await navigator.clipboard.readText();if(t)search(t)}catch{el('q').focus();msg('Pega el enlace en el buscador.')}}
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>nav(i))
 el('fav').onclick=()=>{let arr=get('fav'),a=arr.filter(x=>x.id!==current.id);if(a.length===arr.length)a.unshift(current);put('fav',a);mark();if(mode===1&&el('heading').textContent==='Favoritos')cards(a,'Favoritos')}
 video.onplaying=()=>{if(current.id!=='local')put('hist',[current,...get('hist').filter(x=>x.id!==current.id)])}
-const headers=()=>({'X-VXRA':'2','X-Key':el('key').value.trim()})
+const headers=()=>({'X-Player':'3'})
+async function session(){
+ const r=await fetch('/session',{method:'POST',headers:headers(),credentials:'same-origin'})
+ if(!r.ok)await fail(r)
+}
 el('done').onclick=()=>el('auth').hidden=true
 async function fail(r){
  if([401,503].includes(r.status))el('auth').hidden=false
@@ -187,7 +192,8 @@ function estimate(){
  let sec=(Number(el('end').value)||current.seconds)-Number(el('start').value),q=+el('quality').value,mb=k=>(k*sec/8000).toFixed(2)+' MB'
  el('estimate').textContent=(current.height?'Original · '+current.height+'p　':'')+(sec?'Estimación MP4 ≈ '+mb(128+Math.round(3500*(q/1080)**1.65))+'　 MP3 ≈ '+mb(+el('rate').value):'El tamaño se mostrará cuando termine la conversión.')
 }
-function transfer(kind,q,start,end){
+async function transfer(kind,q,start,end){
+ await session()
  return new Promise((resolve,reject)=>{
  let req=new XMLHttpRequest()
  req.open('POST','/make');req.responseType='blob'
